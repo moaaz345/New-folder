@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملوكتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #050507;
+      --bg-card: #0d0d11;
+      --bg-box: #14141a;
+      --text-main: #f5f5f7;
+      --text-muted: #9e9ea8;
+      --accent: #ffffff;
+      --border: rgba(255, 255, 255, 0.12);
+      --error: #ff4d4f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.04), transparent 45%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      animation: fadeIn 0.45s ease;
+    }
+
+    #content-screen {
+      display: none;
+      max-width: 820px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .gift-note {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-box);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 3px;
+      outline: none;
+    }
+
+    input[type="password"]:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    button {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #050507;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 13px;
+      min-height: 20px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .section {
+      background: var(--bg-box);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .letter-text {
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .media-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .media-card img,
+    .media-card video {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .media-caption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 22px;
+    }
+
+    .btn-lock {
+      width: auto;
+      padding: 10px 20px;
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .shake {
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة البداية والقفل -->
+  <div id="lock-screen" class="container">
+    <div id="lock-card" class="card">
+      <div class="badge">دخول خاص</div>
+      <h1>ملوكتي</h1>
+      <p class="gift-note">دي حاجه بسيطه ل حبيبتي</p>
+
+      <form id="login-form" class="form-box">
+        <input
+          type="password"
+          id="password-input"
+          placeholder="••••••••"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit">دخول</button>
+      </form>
+
+      <div id="error-msg" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- المحتوى بعد كتابة الباسورد الصحيح -->
+  <div id="content-screen" class="container">
+    <div class="card">
+      <div class="badge">ملوكتي</div>
+      <h1>دي حاجه بسيطه ل حبيبتي</h1>
+
+      <!-- قسم الكلام الخاص بك -->
+      <div class="section">
+        <div class="section-title">رسالتي ليكي</div>
+        <p id="custom-message" class="letter-text">بحبيت اعملك مفاجاه بطريقه كرييتف عشان تعرفي انك بتوحشيني علطول بحبك اوي 
+            
+</p>
+      </div>
+
+      <!-- قسم الصور -->
+      <div class="section">
+        <div class="section-title">صورنا</div>
+        <div class="media-grid">
+          <div class="media-card">
+            <img src="media/photo1.jpeg" alt="photo1.jpeg">
+         
+            <div class="media-caption">بحبك يملوكتي</div>
+          </div>
+          <div class="media-card">
+            <img src="media/photo2.jpeg" alt="صورة 2" />
+            <div class="media-caption">بموت فيكي والله</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم الفيديوهات -->
+      <div class="section">
+        <div class="section-title">فيديوهاتنا</div>
+        <div class="media-grid">
+          <div class="media-card">
+            <video src="media/vedio1.mp4" controls preload="metadata"></video>
+            <div class="media-caption">لمسه ايدك بتهون عليا حاجات كتير</div>
+          </div>
+          <div class="media-card">
+            <video src="media/vedio2.mp4" controls preload="metadata"></video>
+            <div class="media-caption">بحبك ي احلا حاجه ف حياتي</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-bar">
+        <button type="button" class="btn-lock" onclick="lockSite()">قفل الصفحة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASSCODE = "3052008";
+
+    const loginForm = document.getElementById("login-form");
+    const passwordInput = document.getElementById("password-input");
+    const errorMsg = document.getElementById("error-msg");
+    const lockScreen = document.getElementById("lock-screen");
+    const lockCard = document.getElementById("lock-card");
+    const contentScreen = document.getElementById("content-screen");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (passwordInput.value.trim() === PASSCODE) {
+        errorMsg.textContent = "";
+        lockScreen.style.display = "none";
+        contentScreen.style.display = "block";
+        passwordInput.value = "";
+      } else {
+        errorMsg.textContent = "الباسورد غلط، جرب تاني.";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        passwordInput.focus();
+      }
+    });
+
+    function lockSite() {
+      contentScreen.style.display = "none";
+      lockScreen.style.display = "block";
+      passwordInput.focus();
+    }
+  </script>
+</body>
+</html>
